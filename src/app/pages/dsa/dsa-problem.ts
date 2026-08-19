@@ -15,7 +15,7 @@ import { slugify } from '../../shared/util/slug';
     @if (problem(); as p) {
       <article class="wrap post">
         <div class="post-head reveal" appReveal>
-          <a class="post-back" routerLink="/dsa">← DSA notes</a>
+          <a class="post-back" routerLink="/blog/dsa">← DSA notes</a>
           <h1 class="post-title">{{ p.title }}</h1>
           <div class="post-meta">
             @if (p.difficulty) {
@@ -29,7 +29,7 @@ import { slugify } from '../../shared/util/slug';
       </article>
     } @else {
       <section class="wrap post">
-        <p>Problem not found. <a routerLink="/dsa">Back to DSA notes</a>.</p>
+        <p>Problem not found. <a routerLink="/blog/dsa">Back to DSA notes</a>.</p>
       </section>
     }
   `,
@@ -56,9 +56,9 @@ export class DsaProblem {
   }
 
   patternRoute(name: string) {
-    return `/dsa/patterns/${slugify(name)}`;
+    return `/blog/dsa/patterns/${slugify(name)}`;
   }
   topicRoute(name: string) {
-    return `/dsa/topics/${slugify(name)}`;
+    return `/blog/dsa/topics/${slugify(name)}`;
   }
 }
