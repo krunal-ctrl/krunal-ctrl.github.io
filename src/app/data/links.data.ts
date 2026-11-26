@@ -21,7 +21,7 @@ export const SITE_LINKS = {
   linkedin: 'https://www.linkedin.com/in/krunal-jethva/',
   twitter: 'https://twitter.com/jethva_krunal',
   email: 'krunaljethva90@gmail.com',
-  resume: 'resume.pdf',
+  resume: 'Krunal_Jethva_resume.pdf',
   source: 'https://github.com/krunal-ctrl/krunal-ctrl.github.io',
 } as const;
 
