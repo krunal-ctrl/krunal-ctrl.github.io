@@ -1,19 +1,17 @@
 import { Component, inject } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
-import { Doodle } from '../../shared/components/doodle/doodle';
 
 @Component({
   selector: 'app-ground-live',
-  imports: [RouterLink, Doodle],
+  imports: [RouterLink],
   template: `
     <section class="kh">
-      <div class="wrap kh-grid kh-solo">
+      <div class="wrap">
         <div class="kh-copy">
-          <p class="eyebrow kh-eyebrow">Ground Station · Live</p>
+          <p class="eyebrow">Ground Station · Live</p>
           <h1 class="kh-title">
             Telemetry, live.
-            <span class="kh-underline"><app-doodle kind="underline" /></span>
           </h1>
           <p class="kh-sub">
             A real-time view of KS14NM — packets received, satellites heard, signal strength, and

@@ -2,21 +2,19 @@ import { Component, inject } from '@angular/core';
 import { Meta } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 import { Content } from '../../content/content';
-import { Doodle } from '../../shared/components/doodle/doodle';
 import { Reveal } from '../../shared/directives/reveal';
 
 @Component({
   selector: 'app-journal-index',
-  imports: [RouterLink, Doodle, Reveal],
+  imports: [RouterLink, Reveal],
   template: `
     <section class="kh">
-      <div class="wrap kh-grid kh-solo">
+      <div class="wrap">
         <div class="kh-copy">
           <a class="post-back" routerLink="/blog">← Blog</a>
-          <p class="eyebrow kh-eyebrow">Journal</p>
+          <p class="eyebrow">Journal</p>
           <h1 class="kh-title">
             Journal.
-            <span class="kh-underline"><app-doodle kind="underline" /></span>
           </h1>
           <p class="kh-sub">
             Daily notes, half-formed ideas, and the occasional one-off — related to the other series

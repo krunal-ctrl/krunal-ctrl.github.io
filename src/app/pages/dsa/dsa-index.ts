@@ -2,21 +2,19 @@ import { Component, inject } from '@angular/core';
 import { Meta } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 import { Content } from '../../content/content';
-import { Doodle } from '../../shared/components/doodle/doodle';
 import { Reveal } from '../../shared/directives/reveal';
 
 @Component({
   selector: 'app-dsa-index',
-  imports: [RouterLink, Doodle, Reveal],
+  imports: [RouterLink, Reveal],
   template: `
     <section class="kh">
-      <div class="wrap kh-grid kh-solo">
+      <div class="wrap">
         <div class="kh-copy">
           <a class="post-back" routerLink="/blog">← Blog</a>
-          <p class="eyebrow kh-eyebrow">DSA Notes</p>
+          <p class="eyebrow">DSA Notes</p>
           <h1 class="kh-title">
             LeetCode, understood.
-            <span class="kh-underline"><app-doodle kind="underline" /></span>
           </h1>
           <p class="kh-sub">
             My working notes on data-structures &amp; algorithms — each problem broken down to the
@@ -31,7 +29,6 @@ import { Reveal } from '../../shared/directives/reveal';
       <div class="section-head reveal" appReveal>
         <p class="eyebrow">Problems</p>
         <h2>Solved &amp; sketched.</h2>
-        <span class="head-doodle"><app-doodle kind="underline" /></span>
       </div>
       <ul class="problem-list reveal" appReveal>
         @for (p of content.problems; track p.slug) {

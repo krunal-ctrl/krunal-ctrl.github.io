@@ -1,6 +1,10 @@
-<app-space-backdrop />
-<app-header />
-<main>
-  <router-outlet />
-</main>
-<app-footer />
+<div class="layout">
+  <app-header />
+  <app-sidebar />
+  <div class="main-wrapper">
+    <main class="main-content">
+      <router-outlet />
+    </main>
+    <app-footer />
+  </div>
+</div>

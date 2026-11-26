@@ -1,16 +1,20 @@
 import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
-import { Brand } from '../../shared/components/brand/brand';
-import { NAV_LINKS, SITE_LINKS } from '../../data/links.data';
+import { Icon } from '../../shared/components/icon/icon';
+import { SITE_LINKS, SOCIAL_LINKS } from '../../data/links.data';
 
 @Component({
   selector: 'app-footer',
-  imports: [RouterLink, Brand],
+  imports: [Icon],
   templateUrl: './footer.html',
   styleUrl: './footer.scss',
 })
 export class Footer {
   readonly currentYear = new Date().getFullYear();
-  readonly navLinks = NAV_LINKS;
+  readonly socials = SOCIAL_LINKS;
   readonly links = SITE_LINKS;
+
+  backToTop(): void {
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  }
 }

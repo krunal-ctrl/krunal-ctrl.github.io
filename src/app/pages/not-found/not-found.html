@@ -1,25 +1,25 @@
-<header class="site-header">
-  <nav class="nav wrap" aria-label="Primary">
-    <app-brand />
-    <div class="primary-nav" [class.open]="menuOpen()">
-      <ul>
-        @for (link of navLinks; track link.path) {
-          <li><a [routerLink]="link.path">{{ link.label }}</a></li>
-        }
-      </ul>
-    </div>
-    <div class="header-actions">
-      <a class="btn btn-ghost" [href]="links.resume" target="_blank" rel="noopener">Résumé ↗</a>
-      <button class="nav-toggle" aria-label="Toggle menu" [attr.aria-expanded]="menuOpen()" (click)="toggleMenu()">☰</button>
-    </div>
-  </nav>
+<header class="navbar always">
+  <app-brand />
+  <div class="navbar-section">
+    <nav class="navbar-menu nav-items" [class.open]="menuOpen()" aria-label="Primary">
+      @for (link of navLinks; track link.path) {
+        <a [routerLink]="link.path">{{ link.label }}</a>
+      }
+    </nav>
+    <button type="button" class="icon-btn nav-toggle" aria-label="Toggle menu" [attr.aria-expanded]="menuOpen()" (click)="toggleMenu()">☰</button>
+  </div>
 </header>
-<main>
-  <section class="hero not-found-hero">
-    <div class="wrap">
-      <h1 class="gradient-text">404</h1>
-      <p class="lead">This page wandered off. Let's get you back on track.</p>
-      <a class="btn btn-primary" routerLink="/">← Back home</a>
-    </div>
-  </section>
+<main class="main-content not-found">
+  <div class="lost">
+    <header class="hero">
+      <div class="eyebrow">Error 404 · Signal lost</div>
+      <h1>Lost in space</h1>
+      <p class="hero-description">Bit scanned every orbit, but this page isn't up here. It may have drifted off, or never launched.</p>
+      <div class="buttons">
+        <a class="btn" routerLink="/">Return to base</a>
+        <a class="btn secondary" routerLink="/blog">Read the blog</a>
+      </div>
+    </header>
+    <app-mascot class="lost-bit" />
+  </div>
 </main>

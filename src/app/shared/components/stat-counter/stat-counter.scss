@@ -1,38 +1,35 @@
 :host {
-  position: relative;
   display: block;
+  padding: 0.75rem 1rem;
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: 2px solid var(--border-card);
   border-radius: var(--radius);
-  padding: 24px;
-  box-shadow: var(--shadow-sm);
-  overflow: hidden;
-  transition: transform 0.18s var(--ease-spring), box-shadow 0.18s ease, background-color 0.35s ease, border-color 0.35s ease;
+  box-shadow: var(--shadow);
+  transition: border-color var(--transition), transform 0.25s var(--ease-out);
 }
-:host(:hover) { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+:host(:hover) { border-color: var(--accent); transform: translateY(-2px); }
 
 .stat-num {
   position: relative;
   display: inline-block;
-  padding-bottom: 12px;
-  font-size: 2.4rem;
+  font-family: var(--font-heading);
+  font-size: 2rem;
   font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.03em;
-  color: var(--violet);
+  line-height: 1.2;
+  color: var(--accent);
   font-variant-numeric: tabular-nums;
 }
-/* rounded accent underline that grows in when the tile reveals */
+/* accent underline that grows in when the tile reveals */
 .stat-num::after {
   content: '';
   position: absolute;
   left: 0; right: 0; bottom: 0;
-  height: 4px;
-  border-radius: 999px;
-  background: var(--primary);
+  height: 3px;
+  border-radius: 2px;
+  background: var(--accent);
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform 0.6s ease 0.15s;
+  transition: transform 0.6s var(--ease-out) 0.2s;
 }
 :host(.in) .stat-num::after { transform: scaleX(1); }
-.label { color: var(--ink-soft); font-size: 0.95rem; margin-top: 10px; }
+.label { color: var(--ink-soft); font-size: 0.9rem; margin-top: 4px; }
