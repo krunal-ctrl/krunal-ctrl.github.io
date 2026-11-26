@@ -1,13 +1,16 @@
-<div class="timeline">
+<ol class="timeline">
   @for (exp of experience; track exp.company + exp.role; let i = $index) {
-    <div class="t-item reveal" [appReveal]="i">
-      <div class="t-role">{{ exp.role }} · <a [href]="exp.companyUrl" target="_blank" rel="noopener">{{ exp.company }}</a></div>
-      <div class="t-meta">{{ exp.dateRange }} · {{ exp.location }}</div>
-      <ul>
-        @for (bullet of bulletsFor(exp); track bullet) {
-          <li>{{ bullet }}</li>
-        }
-      </ul>
-    </div>
+    <li class="t-item reveal" [appReveal]="i">
+      <div class="t-when">{{ exp.dateRange }}</div>
+      <div class="t-body">
+        <div class="t-role">{{ exp.role }}</div>
+        <div class="t-meta"><a [href]="exp.companyUrl" target="_blank" rel="noopener">{{ exp.company }}</a> · {{ exp.location }}</div>
+        <ul>
+          @for (bullet of bulletsFor(exp); track bullet) {
+            <li>{{ bullet }}</li>
+          }
+        </ul>
+      </div>
+    </li>
   }
-</div>
+</ol>

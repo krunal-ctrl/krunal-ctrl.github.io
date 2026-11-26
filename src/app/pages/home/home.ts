@@ -1,31 +1,39 @@
 import { Component, inject } from '@angular/core';
+import { DatePipe } from '@angular/common';
 import { Meta } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 import { Reveal } from '../../shared/directives/reveal';
-import { StatCounter } from '../../shared/components/stat-counter/stat-counter';
-import { ProjectArt } from '../../shared/components/project-art/project-art';
-import { Timeline } from '../../shared/components/timeline/timeline';
-import { Doodle } from '../../shared/components/doodle/doodle';
-import { STATS } from '../../data/stats.data';
+import { Icon, IconName } from '../../shared/components/icon/icon';
+import { Mascot } from '../../shared/components/mascot/mascot';
+import { YearsSincePipe } from '../../shared/pipes/years-since-pipe';
+import { Content } from '../../content/content';
+import { CAREER_START_ISO } from '../../data/career';
 import { EXPERIENCE } from '../../data/experience.data';
-import { FEATURED_PROJECTS } from '../../data/projects.data';
-import { SKILLS } from '../../data/skills.data';
+import { FEATURED_PROJECTS, PROJECTS } from '../../data/projects.data';
+import { BLOG_COLLECTIONS } from '../../data/blog.data';
 import { SITE_LINKS } from '../../data/links.data';
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, Reveal, StatCounter, ProjectArt, Timeline, Doodle],
+  imports: [RouterLink, DatePipe, Reveal, Icon, YearsSincePipe, Mascot],
   templateUrl: './home.html',
   styleUrl: './home.scss',
 })
 export class Home {
   private readonly meta = inject(Meta);
+  private readonly content = inject(Content);
 
-  readonly stats = STATS;
-  readonly recentExperience = EXPERIENCE.slice(0, 2);
+  readonly careerStartIso = CAREER_START_ISO;
+  /** Most recent role (timeline's "now" entry). */
+  readonly current = EXPERIENCE[0];
+  /** Earliest role (timeline's first job). */
+  readonly tark = EXPERIENCE[EXPERIENCE.length - 1];
   readonly featuredProjects = FEATURED_PROJECTS;
-  // Tech-specs sheet shows the first few spec rows; the full list lives on /about.
-  readonly specs = SKILLS.slice(0, 6);
+  readonly projectCount = PROJECTS.length;
+  readonly collections = BLOG_COLLECTIONS;
+  readonly latest = this.content.latestFeed(5);
+  readonly postCount =
+    this.content.problems.length + this.content.groundPosts.length + this.content.journalPosts.length;
   readonly links = SITE_LINKS;
 
   constructor() {
@@ -42,8 +50,15 @@ export class Home {
     this.meta.updateTag({ property: 'og:type', content: 'website' });
   }
 
-  /** Zero-padded index, e.g. 01. */
-  pad(n: number): string {
-    return String(n).padStart(2, '0');
+  count(id: string): number {
+    if (id === 'dsa') return this.content.problems.length;
+    if (id === 'ground') return this.content.groundPosts.length;
+    return this.content.journalPosts.length;
+  }
+
+  iconFor(label: string): IconName {
+    if (label === 'Ground Station') return 'satellite';
+    if (label === 'DSA') return 'code';
+    return 'notebook';
   }
 }

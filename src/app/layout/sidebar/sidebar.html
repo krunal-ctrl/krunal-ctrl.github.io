@@ -1,0 +1,59 @@
+<aside class="sidebar">
+  <section class="sidebar-section sidebar-title">
+    <app-brand />
+    <div class="sidebar-controls">
+      <app-color-picker />
+      <div class="tooltip-container">
+        <button
+          type="button"
+          class="icon-btn theme-toggle"
+          (click)="theme.toggle()"
+          [attr.aria-label]="theme.mode() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'"
+        >
+          <app-icon [name]="theme.mode() === 'dark' ? 'sun' : 'moon'" />
+        </button>
+        <span class="tooltip">Theme</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sidebar-section">
+    <p class="sidebar-bio">
+      I'm <a routerLink="/about">Krunal</a>, a .NET &amp; Angular engineer. This is where I keep my
+      work, notes, and the odd satellite log. 🛰️
+    </p>
+  </section>
+
+  <section class="sidebar-section">
+    <nav class="sidebar-nav" aria-label="Primary">
+      @for (link of navLinks; track link.path) {
+        <a [routerLink]="link.path" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: !!link.exact }">
+          <app-icon [name]="link.icon" [size]="18" />
+          {{ link.label }}
+        </a>
+      }
+    </nav>
+  </section>
+
+  <div class="sidebar-bottom">
+    <section class="sidebar-section">
+      <nav class="sidebar-socials" aria-label="Social">
+        @for (s of socials; track s.url) {
+          <div class="tooltip-container above start">
+            <a [href]="s.url" target="_blank" rel="noopener noreferrer" [attr.aria-label]="s.label">
+              <app-icon [name]="s.icon" [size]="19" />
+            </a>
+            <span class="tooltip">{{ s.label }}</span>
+          </div>
+        }
+      </nav>
+    </section>
+    <nav class="sidebar-sub-links" aria-label="More">
+      <a [href]="links.resume" target="_blank" rel="noopener">Résumé</a>
+      <span class="divider" aria-hidden="true"></span>
+      <a routerLink="/blog/dsa" routerLinkActive="active">DSA notes</a>
+      <span class="divider" aria-hidden="true"></span>
+      <a [href]="links.source" target="_blank" rel="noopener noreferrer">Source</a>
+    </nav>
+  </div>
+</aside>

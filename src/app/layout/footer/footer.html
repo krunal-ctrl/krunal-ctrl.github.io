@@ -1,30 +1,26 @@
-<footer class="site-footer">
-  <div class="wrap">
-    <div class="footer-inner">
-      <div class="footer-brand">
-        <div>
-          <app-brand />
-          <p class="footer-tagline">.NET &amp; Angular software engineer.</p>
-        </div>
-      </div>
-      <nav class="footer-nav" aria-label="Footer">
-        <p class="footer-col-title">Explore</p>
-        @for (link of navLinks; track link.path) {
-          <a [routerLink]="link.path">{{ link.label }}</a>
-        }
-        <a [href]="links.resume" target="_blank" rel="noopener">Résumé</a>
-      </nav>
-      <div class="socials">
-        <p class="footer-col-title">Connect</p>
-        <a [href]="links.github" target="_blank" rel="noopener">GitHub</a>
-        <a [href]="links.linkedin" target="_blank" rel="noopener">LinkedIn</a>
-        <a [href]="links.twitter" target="_blank" rel="noopener">Twitter</a>
-        <a [href]="'mailto:' + links.email">Email</a>
-      </div>
-    </div>
+<footer class="footer">
+  <section class="footer-section">
+    <nav class="footer-menu" aria-label="Footer">
+      @for (s of socials; track s.url) {
+        <a class="footer-link" [href]="s.url" target="_blank" rel="noopener noreferrer">
+          <app-icon [name]="s.icon" [size]="15" />
+          {{ s.label }}
+        </a>
+      }
+      <a class="footer-link" [href]="links.resume" target="_blank" rel="noopener">
+        <app-icon name="file" [size]="15" />
+        Résumé
+      </a>
+    </nav>
     <div class="footer-bottom">
-      <span class="copyright">&#169; {{ currentYear }} Krunal Jethva</span>
-      <span class="copyright">Compiled with clean code &amp; strong coffee &#9749;</span>
+      <div class="footer-made-by">
+        Made with <app-icon name="heart" [size]="14" class="heart" /> by Krunal Jethva · © {{ currentYear }}
+      </div>
+      <button type="button" class="to-orbit" (click)="backToTop()">Back to orbit <span aria-hidden="true">↑</span></button>
     </div>
-  </div>
+    <div class="transmission">
+      <span class="signal" aria-hidden="true"></span>
+      Transmitting from Pune, Earth · 18.52°N 73.86°E
+    </div>
+  </section>
 </footer>

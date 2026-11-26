@@ -1,87 +1,101 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { DatePipe } from '@angular/common';
 import { Meta } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
-import { Content } from '../../content/content';
+import { Content, FeedItem } from '../../content/content';
 import { BLOG_COLLECTIONS } from '../../data/blog.data';
-import { Doodle } from '../../shared/components/doodle/doodle';
 import { Reveal } from '../../shared/directives/reveal';
+import { Icon } from '../../shared/components/icon/icon';
 
-interface FeedItem {
-  title: string;
-  route: string;
-  date: string;
-  label: string;
+interface YearGroup {
+  year: string;
+  posts: FeedItem[];
 }
 
 @Component({
   selector: 'app-blog-hub',
-  imports: [RouterLink, Doodle, Reveal],
+  imports: [RouterLink, DatePipe, Reveal, Icon],
   template: `
-    <section class="kh">
-      <div class="wrap kh-grid kh-solo">
-        <div class="kh-copy">
-          <p class="eyebrow kh-eyebrow">Writing</p>
-          <h1 class="kh-title">
-            The blog.
-            <span class="kh-underline"><app-doodle kind="underline" /></span>
-          </h1>
-          <p class="kh-sub">
-            Where I write things down — algorithms I'm learning, a satellite ground station I'm
-            building, and whatever else is worth a note. One place, a few different series.
-          </p>
-        </div>
-      </div>
-    </section>
+    <header class="hero">
+      <h1><app-icon name="pen" [size]="32" class="hero-icon" /> Blog</h1>
+      <p class="hero-description">
+        Where I write things down: algorithms I'm learning, a satellite ground station I'm building,
+        and whatever else is worth a note.
+      </p>
+    </header>
 
-    <section class="wrap blog-section" style="padding-top: 8px;">
-      <div class="hub-grid">
+    <section class="section-index">
+      <div class="heading reveal" appReveal><h2>Series</h2></div>
+      <div class="cards">
         @for (c of collections; track c.id; let i = $index) {
-          <a class="hub-card" [class]="'accent-' + c.accent" [appReveal]="i" [routerLink]="c.route">
-            <span class="hub-count">{{ count(c.id) }} {{ count(c.id) === 1 ? 'post' : 'posts' }}</span>
-            <h2 class="hub-title">{{ c.title }}</h2>
-            <p class="hub-tagline">{{ c.tagline }}</p>
-            <span class="hub-go">Explore →</span>
+          <a class="card card-highlight reveal" [appReveal]="i" [routerLink]="c.route">
+            <span class="card-top">
+              <span class="card-title">{{ c.title }}</span>
+              <span class="chip"><span class="chip-highlight">{{ count(c.id) }}</span></span>
+            </span>
+            <p>{{ c.tagline }}</p>
           </a>
         }
       </div>
     </section>
 
-    @if (latest().length) {
-      <section class="wrap blog-section" style="padding-top: 40px;">
-        <div class="section-head reveal" appReveal>
-          <p class="eyebrow">Latest</p>
-          <h2>Fresh off the bench.</h2>
-        </div>
-        <ul class="problem-list reveal" appReveal>
-          @for (item of latest(); track item.route) {
-            <li>
-              <a [routerLink]="item.route" class="problem-row">
-                <span class="p-title">{{ item.title }}</span>
-                <span class="p-tags">
-                  <span class="chip chip-sm">{{ item.label }}</span>
-                  @if (item.date) { <span class="post-date">{{ item.date }}</span> }
-                </span>
-                <span class="p-go" aria-hidden="true">→</span>
-              </a>
-            </li>
+    @for (group of years; track group.year) {
+      <section class="year">
+        <h2 class="year-title">
+          {{ group.year }}
+          <span class="chip"><span class="chip-highlight">{{ group.posts.length }}</span> {{ group.posts.length === 1 ? 'post' : 'posts' }}</span>
+        </h2>
+        <div class="posts">
+          @for (p of group.posts; track p.route; let i = $index) {
+            <a class="post reveal" [appReveal]="i" [routerLink]="p.route">
+              <span class="post-name">{{ p.title }}</span>
+              <time [attr.datetime]="p.date">{{ p.date | date: 'MMM d' : 'UTC' }}</time>
+            </a>
           }
-        </ul>
+        </div>
       </section>
     }
+
+    @if (notes.length) {
+      <section class="year">
+        <h2 class="year-title">
+          DSA notes
+          <span class="chip"><span class="chip-highlight">{{ notes.length }}</span> notes</span>
+        </h2>
+        <div class="posts">
+          @for (p of notes; track p.route; let i = $index) {
+            <a class="post reveal" [appReveal]="i" [routerLink]="p.route">
+              <span class="post-name">{{ p.title }}</span>
+              <span class="post-meta-right">{{ p.difficulty }}</span>
+            </a>
+          }
+        </div>
+      </section>
+    }
+  `,
+  styles: `
+    .hero-icon { color: var(--accent); }
+    .year { margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border); }
+    .year:last-of-type { border-bottom: 0; }
+    .year-title { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; }
   `,
 })
 export class BlogHub {
   private readonly content = inject(Content);
   private readonly meta = inject(Meta);
   readonly collections = BLOG_COLLECTIONS;
+  readonly notes = this.content.problems;
 
-  readonly latest = computed<FeedItem[]>(() => {
-    const items: FeedItem[] = [
-      ...this.content.groundPosts.map((p) => ({ title: p.title, route: p.route, date: p.date, label: 'Ground Station' })),
-      ...this.content.journalPosts.map((p) => ({ title: p.title, route: p.route, date: p.date, label: p.series || 'Journal' })),
-    ];
-    return items.sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 6);
-  });
+  /** Dated posts (ground + journal) grouped by year, newest first. */
+  readonly years: YearGroup[] = (() => {
+    const dated = this.content.latestFeed(Number.MAX_SAFE_INTEGER).filter((p) => p.date);
+    const groups = new Map<string, FeedItem[]>();
+    for (const p of dated) {
+      const year = p.date.slice(0, 4);
+      groups.set(year, [...(groups.get(year) ?? []), p]);
+    }
+    return [...groups.entries()].map(([year, posts]) => ({ year, posts }));
+  })();
 
   constructor() {
     this.meta.updateTag({

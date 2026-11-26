@@ -2,21 +2,19 @@ import { Component, inject } from '@angular/core';
 import { Meta } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 import { Content } from '../../content/content';
-import { Doodle } from '../../shared/components/doodle/doodle';
 import { Reveal } from '../../shared/directives/reveal';
 
 @Component({
   selector: 'app-ground-index',
-  imports: [RouterLink, Doodle, Reveal],
+  imports: [RouterLink, Reveal],
   template: `
     <section class="kh">
-      <div class="wrap kh-grid kh-solo">
+      <div class="wrap">
         <div class="kh-copy">
           <a class="post-back" routerLink="/blog">← Blog</a>
-          <p class="eyebrow kh-eyebrow">Ground Station · KS14NM</p>
+          <p class="eyebrow">Ground Station · KS14NM</p>
           <h1 class="kh-title">
             Listening to space.
-            <span class="kh-underline"><app-doodle kind="underline" /></span>
           </h1>
           <p class="kh-sub">
             A DIY TinyGS satellite ground station — receiving LoRa telemetry from orbit. Build logs,
@@ -33,7 +31,6 @@ import { Reveal } from '../../shared/directives/reveal';
       <div class="section-head reveal" appReveal>
         <p class="eyebrow">Log</p>
         <h2>Build notes &amp; explainers.</h2>
-        <span class="head-doodle"><app-doodle kind="underline" /></span>
       </div>
       <div class="post-grid">
         @for (p of content.groundPosts; track p.slug; let i = $index) {

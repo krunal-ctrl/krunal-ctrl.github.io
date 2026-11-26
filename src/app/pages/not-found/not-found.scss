@@ -1,9 +1,6 @@
-.not-found-hero {
-  text-align: center;
-}
-.not-found-hero h1 {
-  font-size: clamp(4rem, 18vw, 9rem);
-}
-.not-found-hero .lead {
-  margin: 0 auto 28px;
-}
+.not-found { padding-top: calc(var(--navbar-height) + 4rem); }
+.lost { display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
+.lost .hero { flex: 1 1 320px; margin: 0; }
+.lost-bit { flex: 0 0 220px; transform: rotate(14deg); }
+.buttons { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+@media (max-width: 600px) { .lost-bit { flex-basis: 160px; margin: 0 auto; } }

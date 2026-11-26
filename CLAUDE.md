@@ -32,8 +32,9 @@ src/
   app/
     app.ts / app.routes.ts / app.config.ts (+ .server.ts variants)
     layout/
-      shell/     # <app-header/><router-outlet/><app-footer/> wrapper for the 3 real routes
-      header/    # sticky nav, mobile toggle (signal-based), active-link via routerLinkActive
+      shell/     # .layout grid: <app-header/> (mobile navbar) + <app-sidebar/> + main + footer
+      header/    # top navbar below 1020px; full-screen menu below 800px
+      sidebar/   # desktop sidebar: brand, colour picker, theme toggle, bio, nav, socials
       footer/    # footer nav + socials + copyright
     pages/
       home/, about/, projects/     # routed page components
@@ -42,15 +43,14 @@ src/
       components/
         brand/           # the "Krunal [K] Jethva" logo - single source, used by Header/Footer/NotFound
         stat-counter/    # animated stat tile (see "Stats" below)
-        bento-tile/      # one "what I do" bento tile, SVG illustration or emoji watermark
-        project-card/    # one project card, SVG banner or emoji icon
+        timeline/        # experience timeline (mono date column + dot that pops in on reveal)
       directives/reveal.ts        # [appReveal] - IntersectionObserver-driven scroll-reveal
       pipes/years-since-pipe.ts   # {{ CAREER_START_ISO | yearsSince }} for inline prose
       util/completed-years.ts     # pure fn: whole completed years between an ISO date and now
     data/
       links.data.ts        # NAV_LINKS + SITE_LINKS - THE place to edit nav links, GitHub/LinkedIn/
                             # Twitter/email/résumé path. Never hardcode these in a template again.
-      experience.data.ts, projects.data.ts, skills.data.ts, stats.data.ts, bento.data.ts
+      experience.data.ts, projects.data.ts, skills.data.ts, stats.data.ts, blog.data.ts
       career.ts             # CAREER_START_ISO constant, referenced by stats + prose everywhere
 public/                     # static assets served as-is: favicon.svg, img/, fonts/apercu/, resume.pdf, robots.txt
 resume.md                   # canonical résumé prose/content reference (not rendered directly - see below)
@@ -62,16 +62,16 @@ resume.md                   # canonical résumé prose/content reference (not re
   - Nav links and external/contact links (GitHub, LinkedIn, Twitter, email, résumé path) live in `src/app/data/links.data.ts` as `NAV_LINKS` and `SITE_LINKS`. Every place that used to hardcode `https://github.com/krunal-ctrl` or `resume.pdf` now reads from here.
   - The logo/monogram markup lives once in `shared/components/brand/`, used by `Header`, `Footer`, and `NotFound`.
   - `CAREER_START_ISO` (`data/career.ts`) is the one place the "career started" date lives - used by the animated years-shipping stat and every inline "N years" prose mention via `YearsSincePipe`. Never hardcode a computed year.
-  - Content (jobs, projects, skills, stats, bento tiles) lives in `src/app/data/*.data.ts` typed by matching `*.model.ts` files, not hand-written into templates. `resume.md` is the canonical prose reference to sync copy against when updating these.
+  - Content (jobs, projects, skills, stats, blog series) lives in `src/app/data/*.data.ts` typed by matching `*.model.ts` files, not hand-written into templates. `resume.md` is the canonical prose reference to sync copy against when updating these.
 - **NotFound is intentionally NOT wrapped in `Shell`.** It has its own small inline header (no GitHub icon button) and no footer, to avoid fragile "am I on the 404 route" detection in the shared layout. It's also mounted at a concrete `/404` path (in addition to the wildcard `**`) purely so Angular's static prerenderer has something to render — see the postbuild step above.
 - **Styling is hybrid, matching the old site's own logical sectioning:**
-  - `src/styles.scss` (global): design tokens (`:root` custom properties - colors, radii, shadows, `--maxw`, `--font`), the Apercu `@font-face` rules, base reset, and any class used by **2 or more** components/pages (`.btn`/`.card`/`.grid`/`.tags`/`.tag`/`.band`/`.reveal`/`.timeline`/`.proj-grid`/`.hero`/`.hero-grid`/`.hero-portrait`/header chrome/`.brand`, etc).
-  - Component-scoped `.scss` files: anything genuinely specific to one component (e.g. `home.scss`'s bento grid/wave animation/stats grid, `about.scss`'s prose/skill-category styling, `stat-counter.scss`'s `:host`-based tile styling).
+  - `src/styles.scss` (global): design tokens (`:root` custom properties - colors, radii, shadows, `--maxw`, `--font`), the Apercu `@font-face` rules, base reset, and any class used by **2 or more** components/pages (`.btn`/`.card`/`.cards`/`.tags`/`.tag`/`.mark`/`.ulink`/`.block`/`.heading`/`.post-list`/`.portrait`/`.reveal`/`.timeline`/`.kh` page hero/header chrome, etc).
+  - Component-scoped `.scss` files: anything genuinely specific to one component (e.g. `home.scss`'s intro/brief-timeline/wave animation/stats grid, `about.scss`'s skill-list styling, `stat-counter.scss`'s `:host`-based tile styling).
   - When adding a class used by more than one component, move it to global rather than duplicating it - this hybrid split is deliberate, not accidental duplication.
-- **Theme:** blue-tinted neutrals, solid indigo primary (`--violet` for accents/highlights, `--primary` for fills like buttons/bands), hot-pink `--pink` secondary used sparingly, self-hosted Apercu typeface. No gradients anywhere - `.gradient-text` is a misnomer kept for markup stability and just renders solid indigo. Light-mode only.
+- **Theme (adapted from taniarascia.com):** beige paper palette in light mode, neutral grays in dark mode (`--bg`, `--surface`, `--ink*`, `--border*` tokens defined via the `light-tokens`/`dark-tokens` mixins in `styles.scss`), and one accent colour `--accent` the visitor picks in the sidebar colour picker (pink default, lavender, green, blue - stored by the `Theme` service as `data-accent`). Outfit (self-hosted via `@fontsource-variable/outfit`, registered in `angular.json`) for headings, system sans for body, mono for dates. Layout: fixed left `Sidebar` at >=1020px, top navbar (`Header`) below that; content column `--content-width: 760px` (+260px on wide pages). Shared pieces: `.btn` / `.btn.secondary`, `.card` / `a.card-highlight`, `a.post` / `a.post.detailed`, `.chip`, `.tag`, `.tooltip-container`, `.section-index`, `.heading`. Icons come from `shared/components/icon` (line icons, no pixel art). Avoid yellow highlights.
 - **Add `appReveal`** to any element that should fade/slide in on scroll. It's a directive (`shared/directives/reveal.ts`), not a CSS class alone - pair it with the `.reveal` class in the template (e.g. `<div class="card reveal" appReveal>`). Respects `prefers-reduced-motion` (skips straight to visible).
 - **Stats** (`StatCounter`, home page only): sets its displayed value to the *correct final number* in `ngOnInit` (which runs during SSR/prerendering too), so prerendered HTML is always correct even with JS disabled. The count-up animation is a browser-only progressive enhancement triggered by the component's own `IntersectionObserver` in `afterNextRender`. Don't move the initial-value logic into `afterNextRender` - it must run on the server.
 - **SSR-safety:** any browser-only API (`IntersectionObserver`, `matchMedia`, `requestAnimationFrame`) must be gated behind `afterNextRender` (see `Reveal`, `StatCounter`). `completedYears()` is a pure function and is safe to call anywhere, including during prerendering.
-- **Projects** (`data/projects.model.ts`) carry two independent flags: `wide` (span-2 grid placement) and `artId` (which inline SVG banner to render, via `@switch` in `ProjectCardComponent`) - a card can have one, both, or neither. Home's `FEATURED_PROJECTS` intentionally has its own shorter copy, separate from the full `PROJECTS` list on the Projects page - don't try to derive one from the other.
+- **Projects** (`data/projects.model.ts`) are just title/description/tags - no banners or emoji icons. The Projects page shows the first 3 of `PROJECTS` as numbered featured rows and the rest as cards, so keep `PROJECTS` impact-ranked. Home's `FEATURED_PROJECTS` intentionally has its own shorter copy - don't try to derive one from the other.
 - **No tests existed before the Angular rewrite** - `completedYears()` has the first unit tests (`shared/util/completed-years.spec.ts`), covering month/day rollover, leap-day, and future-date edge cases. Run `npm test` before assuming a change to date logic is safe.
 - Relative/root-relative asset paths only (`img/...`, `fonts/...`, `resume.pdf`) so the site works under the GitHub Pages root; `public/` is the source for all of these.
