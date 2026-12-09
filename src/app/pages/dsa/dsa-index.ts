@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { Meta } from '@angular/platform-browser';
+import { Seo } from '../../shared/services/seo';
 import { RouterLink } from '@angular/router';
 import { Content } from '../../content/content';
 import { Reveal } from '../../shared/directives/reveal';
@@ -76,12 +76,13 @@ import { Reveal } from '../../shared/directives/reveal';
 })
 export class DsaIndex {
   readonly content = inject(Content);
-  private readonly meta = inject(Meta);
+  private readonly seo = inject(Seo);
 
   constructor() {
-    this.meta.updateTag({
-      name: 'description',
-      content: 'DSA & LeetCode notes by Krunal Jethva — problems broken down with code, complexity and sketches.',
+    this.seo.set({
+      title: "DSA Notes - Krunal Jethva",
+      description: "DSA & LeetCode notes by Krunal Jethva - problems broken down with code, complexity and sketches.",
+      path: '/blog/dsa',
     });
   }
 

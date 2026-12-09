@@ -45,7 +45,9 @@ const urls = routes.filter((r) => (seen.has(r) ? false : seen.add(r)));
 
 const body = urls
   .map((route) => {
-    const loc = route === '/' ? `${ORIGIN}/` : `${ORIGIN}${route}`;
+    // Trailing slash: GitHub Pages serves /about/ and 301-redirects /about, and the pages' canonical
+    // URLs end in '/', so the sitemap must list the final URLs, not redirects.
+    const loc = route === '/' ? `${ORIGIN}/` : `${ORIGIN}${route}/`;
     const priority = route === '/' ? '1.0' : route.startsWith('/blog') ? '0.6' : '0.8';
     return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>${priority}</priority>\n  </url>`;
   })

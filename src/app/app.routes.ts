@@ -19,31 +19,31 @@ export const routes: Routes = [
     path: '',
     component: Shell,
     children: [
-      { path: '', component: Home, title: 'Krunal Jethva - .NET & Angular Software Engineer' },
-      { path: 'about', component: About, title: 'About - Krunal Jethva' },
-      { path: 'projects', component: Projects, title: 'Projects - Krunal Jethva' },
+      { path: '', component: Home },
+      { path: 'about', component: About },
+      { path: 'projects', component: Projects },
 
       // Blog hub
-      { path: 'blog', component: BlogHub, title: 'Blog - Krunal Jethva' },
+      { path: 'blog', component: BlogHub },
 
       // DSA notes series
-      { path: 'blog/dsa', component: DsaIndex, title: 'DSA Notes - Krunal Jethva' },
+      { path: 'blog/dsa', component: DsaIndex },
       { path: 'blog/dsa/topics/:slug', component: DsaTaxonomy, data: { kind: 'topic' } },
       { path: 'blog/dsa/patterns/:slug', component: DsaTaxonomy, data: { kind: 'pattern' } },
       { path: 'blog/dsa/:slug', component: DsaProblem },
 
       // Ground station series
-      { path: 'blog/ground', component: GroundIndex, title: 'KS14NM Ground Station - Krunal Jethva' },
-      { path: 'blog/ground/live', component: GroundLive, title: 'Live Telemetry - KS14NM' },
+      { path: 'blog/ground', component: GroundIndex },
+      { path: 'blog/ground/live', component: GroundLive },
       { path: 'blog/ground/:slug', component: GroundPost },
 
       // Journal series
-      { path: 'blog/journal', component: JournalIndex, title: 'Journal - Krunal Jethva' },
+      { path: 'blog/journal', component: JournalIndex },
       { path: 'blog/journal/:slug', component: JournalPost },
     ],
   },
   // A concrete path so the static prerenderer can generate it (wildcard routes aren't
   // enumerable for SSG); the build copies its output to browser/404.html for GitHub Pages.
-  { path: '404', component: NotFound, title: 'Page not found - Krunal Jethva' },
-  { path: '**', component: NotFound, title: 'Page not found - Krunal Jethva' },
+  { path: '404', component: NotFound },
+  { path: '**', component: NotFound },
 ];

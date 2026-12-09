@@ -1,6 +1,6 @@
 import { Component, computed, effect, inject } from '@angular/core';
+import { Seo, articleSchema } from '../../shared/services/seo';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { Meta, Title } from '@angular/platform-browser';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { map } from 'rxjs';
 import { Content } from '../../content/content';
@@ -36,8 +36,7 @@ import { Signature } from '../../shared/components/signature/signature';
 export class GroundPost {
   private readonly content = inject(Content);
   private readonly route = inject(ActivatedRoute);
-  private readonly title = inject(Title);
-  private readonly meta = inject(Meta);
+  private readonly seo = inject(Seo);
 
   private readonly slug = toSignal(this.route.paramMap.pipe(map((p) => p.get('slug') ?? '')), {
     requireSync: true,
@@ -48,8 +47,15 @@ export class GroundPost {
     effect(() => {
       const p = this.post();
       if (p) {
-        this.title.setTitle(`${p.title} · KS14NM Ground Station`);
-        this.meta.updateTag({ name: 'description', content: p.excerpt });
+        this.seo.set({
+          title: `${p.title} · KS14NM Ground Station - Krunal Jethva`,
+          description: p.excerpt,
+          path: p.route,
+          type: 'article',
+          image: p.cover || undefined,
+          publishedTime: p.date || undefined,
+          jsonLd: [articleSchema({ title: p.title, description: p.excerpt, path: p.route, date: p.date, keywords: p.keywords ? p.keywords.split(',').map((k) => k.trim()) : [] })],
+        });
       }
     });
   }

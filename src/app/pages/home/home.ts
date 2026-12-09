@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
+import { Seo } from '../../shared/services/seo';
 import { DatePipe } from '@angular/common';
-import { Meta } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 import { Reveal } from '../../shared/directives/reveal';
 import { Icon, IconName } from '../../shared/components/icon/icon';
@@ -23,7 +23,7 @@ import { BIT_LAUNCH_LINE, BIT_LINES, BIT_RETURN_LINE } from '../../data/bit.data
   styleUrl: './home.scss',
 })
 export class Home {
-  private readonly meta = inject(Meta);
+  private readonly seo = inject(Seo);
   private readonly content = inject(Content);
 
   readonly careerStartIso = CAREER_START_ISO;
@@ -43,17 +43,12 @@ export class Home {
   readonly bitLine = signal<string | null>(null);
 
   constructor() {
-    this.meta.updateTag({
-      name: 'description',
-      content: 'Krunal Jethva is a software engineer building fast, reliable enterprise apps with .NET and Angular.',
+    this.seo.set({
+      title: "Krunal Jethva - .NET & Angular Software Engineer",
+      description: "Krunal Jethva is a software engineer in Pune, India, building fast, reliable enterprise apps with .NET and Angular. Projects, experience, and notes on DSA and satellites.",
+      path: '/',
+      type: 'profile',
     });
-    this.meta.updateTag({ property: 'og:title', content: 'Krunal Jethva - .NET & Angular Software Engineer' });
-    this.meta.updateTag({
-      property: 'og:description',
-      content: 'Software engineer building fast, reliable enterprise apps with .NET and Angular.',
-    });
-    this.meta.updateTag({ property: 'og:image', content: 'img/og.png' });
-    this.meta.updateTag({ property: 'og:type', content: 'website' });
   }
 
   count(id: string): number {

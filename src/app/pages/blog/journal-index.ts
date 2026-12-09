@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { Meta } from '@angular/platform-browser';
+import { Seo } from '../../shared/services/seo';
 import { RouterLink } from '@angular/router';
 import { Content } from '../../content/content';
 import { Reveal } from '../../shared/directives/reveal';
@@ -51,9 +51,13 @@ import { Reveal } from '../../shared/directives/reveal';
 })
 export class JournalIndex {
   readonly content = inject(Content);
-  private readonly meta = inject(Meta);
+  private readonly seo = inject(Seo);
 
   constructor() {
-    this.meta.updateTag({ name: 'description', content: "Krunal Jethva's journal — daily notes and one-off posts." });
+    this.seo.set({
+      title: "Journal - Krunal Jethva",
+      description: "Krunal Jethva's journal - daily notes and one-off posts.",
+      path: '/blog/journal',
+    });
   }
 }

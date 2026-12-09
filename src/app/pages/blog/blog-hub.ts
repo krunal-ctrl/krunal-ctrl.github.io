@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
+import { Seo } from '../../shared/services/seo';
 import { DatePipe } from '@angular/common';
-import { Meta } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 import { Content, FeedItem } from '../../content/content';
 import { BLOG_COLLECTIONS } from '../../data/blog.data';
@@ -90,7 +90,7 @@ interface YearGroup {
 })
 export class BlogHub {
   private readonly content = inject(Content);
-  private readonly meta = inject(Meta);
+  private readonly seo = inject(Seo);
   readonly collections = BLOG_COLLECTIONS;
   readonly notes = this.content.problems;
 
@@ -106,9 +106,10 @@ export class BlogHub {
   })();
 
   constructor() {
-    this.meta.updateTag({
-      name: 'description',
-      content: "Krunal Jethva's blog — DSA notes, a DIY TinyGS ground station, and a running journal.",
+    this.seo.set({
+      title: "Blog - Krunal Jethva",
+      description: "Krunal Jethva's blog - DSA notes, a DIY TinyGS ground station, and a running journal.",
+      path: '/blog',
     });
   }
 

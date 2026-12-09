@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { Meta, Title } from '@angular/platform-browser';
+import { Seo } from '../../shared/services/seo';
 import { RouterLink } from '@angular/router';
 
 @Component({
@@ -42,11 +42,13 @@ import { RouterLink } from '@angular/router';
   `,
 })
 export class GroundLive {
-  private readonly meta = inject(Meta);
-  private readonly title = inject(Title);
+  private readonly seo = inject(Seo);
 
   constructor() {
-    this.title.setTitle('Live Telemetry · KS14NM Ground Station');
-    this.meta.updateTag({ name: 'description', content: 'Live telemetry from the KS14NM TinyGS ground station (coming soon).' });
+    this.seo.set({
+      title: "Live Telemetry · KS14NM Ground Station - Krunal Jethva",
+      description: "Live telemetry from the KS14NM TinyGS ground station (coming soon).",
+      path: '/blog/ground/live',
+    });
   }
 }

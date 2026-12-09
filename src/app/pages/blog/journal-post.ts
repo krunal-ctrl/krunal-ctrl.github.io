@@ -1,6 +1,6 @@
 import { Component, computed, effect, inject } from '@angular/core';
+import { Seo, articleSchema } from '../../shared/services/seo';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { Meta, Title } from '@angular/platform-browser';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { map } from 'rxjs';
 import { Content } from '../../content/content';
@@ -33,8 +33,7 @@ import { Signature } from '../../shared/components/signature/signature';
 export class JournalPost {
   private readonly content = inject(Content);
   private readonly route = inject(ActivatedRoute);
-  private readonly title = inject(Title);
-  private readonly meta = inject(Meta);
+  private readonly seo = inject(Seo);
 
   private readonly slug = toSignal(this.route.paramMap.pipe(map((p) => p.get('slug') ?? '')), {
     requireSync: true,
@@ -45,8 +44,14 @@ export class JournalPost {
     effect(() => {
       const p = this.post();
       if (p) {
-        this.title.setTitle(`${p.title} · Journal - Krunal Jethva`);
-        this.meta.updateTag({ name: 'description', content: p.excerpt });
+        this.seo.set({
+          title: `${p.title} · Journal - Krunal Jethva`,
+          description: p.excerpt,
+          path: p.route,
+          type: 'article',
+          publishedTime: p.date || undefined,
+          jsonLd: [articleSchema({ title: p.title, description: p.excerpt, path: p.route, date: p.date, keywords: p.tags })],
+        });
       }
     });
   }

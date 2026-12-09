@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { Meta } from '@angular/platform-browser';
+import { Seo } from '../../shared/services/seo';
 import { RouterLink } from '@angular/router';
 import { Content } from '../../content/content';
 import { Reveal } from '../../shared/directives/reveal';
@@ -55,12 +55,13 @@ import { Reveal } from '../../shared/directives/reveal';
 })
 export class GroundIndex {
   readonly content = inject(Content);
-  private readonly meta = inject(Meta);
+  private readonly seo = inject(Seo);
 
   constructor() {
-    this.meta.updateTag({
-      name: 'description',
-      content: 'KS14NM — a DIY TinyGS satellite ground station by Krunal Jethva: build logs, RF notes, and live telemetry.',
+    this.seo.set({
+      title: "KS14NM Ground Station - Krunal Jethva",
+      description: "KS14NM - a DIY TinyGS satellite ground station by Krunal Jethva: build logs, RF notes, and live telemetry.",
+      path: '/blog/ground',
     });
   }
 }

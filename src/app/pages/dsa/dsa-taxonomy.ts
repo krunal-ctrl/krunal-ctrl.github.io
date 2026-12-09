@@ -1,9 +1,9 @@
 import { Component, computed, effect, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { Meta, Title } from '@angular/platform-browser';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { map } from 'rxjs';
 import { Content } from '../../content/content';
+import { Seo } from '../../shared/services/seo';
 import { ContentLinks } from '../../shared/directives/content-links';
 import { Reveal } from '../../shared/directives/reveal';
 
@@ -49,8 +49,7 @@ import { Reveal } from '../../shared/directives/reveal';
 export class DsaTaxonomy {
   private readonly content = inject(Content);
   private readonly route = inject(ActivatedRoute);
-  private readonly title = inject(Title);
-  private readonly meta = inject(Meta);
+  private readonly seo = inject(Seo);
 
   readonly kind = toSignal(this.route.data.pipe(map((d) => d['kind'] as 'topic' | 'pattern')), {
     requireSync: true,
@@ -72,8 +71,12 @@ export class DsaTaxonomy {
     effect(() => {
       const n = this.note();
       if (n) {
-        this.title.setTitle(`${n.title} · DSA Notes - Krunal Jethva`);
-        this.meta.updateTag({ name: 'description', content: n.excerpt });
+        const kind = this.kind() === 'topic' ? 'topic' : 'pattern';
+        this.seo.set({
+          title: `${n.title} · DSA Notes - Krunal Jethva`,
+          description: `${n.title} (${kind}): LeetCode problems that use it, each broken down with the idea, the code, complexity and a hand-drawn sketch. DSA notes by Krunal Jethva.`,
+          path: n.route,
+        });
       }
     });
   }

@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { Meta } from '@angular/platform-browser';
+import { Seo } from '../../shared/services/seo';
 import { RouterLink } from '@angular/router';
 import { Reveal } from '../../shared/directives/reveal';
 import { YearsSincePipe } from '../../shared/pipes/years-since-pipe';
@@ -20,7 +20,7 @@ import { SITE_LINKS } from '../../data/links.data';
   styleUrl: './about.scss',
 })
 export class About {
-  private readonly meta = inject(Meta);
+  private readonly seo = inject(Seo);
 
   readonly careerStartIso = CAREER_START_ISO;
   readonly experience = EXPERIENCE;
@@ -29,9 +29,11 @@ export class About {
   readonly links = SITE_LINKS;
 
   constructor() {
-    this.meta.updateTag({
-      name: 'description',
-      content: 'The story behind Krunal Jethva - a .NET and Angular software engineer who cares about fast, well-architected software.',
+    this.seo.set({
+      title: "About - Krunal Jethva",
+      description: "The story behind Krunal Jethva - a .NET and Angular software engineer who cares about fast, well-architected software.",
+      path: '/about',
+      type: 'profile',
     });
   }
 }

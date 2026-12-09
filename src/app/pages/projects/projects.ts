@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { Meta } from '@angular/platform-browser';
+import { Seo } from '../../shared/services/seo';
 import { Reveal } from '../../shared/directives/reveal';
 import { Sketch } from '../../shared/components/sketch/sketch';
 import { PROJECTS } from '../../data/projects.data';
@@ -12,16 +12,17 @@ import { SITE_LINKS } from '../../data/links.data';
   styleUrl: './projects.scss',
 })
 export class Projects {
-  private readonly meta = inject(Meta);
+  private readonly seo = inject(Seo);
 
   readonly links = SITE_LINKS;
   /** Impact-ranked (see projects.data.ts). */
   readonly projects = PROJECTS;
 
   constructor() {
-    this.meta.updateTag({
-      name: 'description',
-      content: 'Selected projects by Krunal Jethva - .NET microservices, Angular apps, distributed systems and more.',
+    this.seo.set({
+      title: "Projects - Krunal Jethva",
+      description: "Selected projects by Krunal Jethva - .NET microservices, Angular apps, distributed systems and more.",
+      path: '/projects',
     });
   }
 

@@ -1,6 +1,6 @@
 import { Component, computed, effect, inject } from '@angular/core';
+import { Seo, articleSchema } from '../../shared/services/seo';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { Meta, Title } from '@angular/platform-browser';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { map } from 'rxjs';
 import { Content } from '../../content/content';
@@ -39,8 +39,7 @@ import { slugify } from '../../shared/util/slug';
 export class DsaProblem {
   private readonly content = inject(Content);
   private readonly route = inject(ActivatedRoute);
-  private readonly title = inject(Title);
-  private readonly meta = inject(Meta);
+  private readonly seo = inject(Seo);
 
   private readonly slug = toSignal(this.route.paramMap.pipe(map((p) => p.get('slug') ?? '')), {
     requireSync: true,
@@ -51,8 +50,14 @@ export class DsaProblem {
     effect(() => {
       const p = this.problem();
       if (p) {
-        this.title.setTitle(`${p.title} · DSA Notes - Krunal Jethva`);
-        this.meta.updateTag({ name: 'description', content: p.excerpt });
+        const description = describeProblem(p);
+        this.seo.set({
+          title: `${p.title} · DSA Notes - Krunal Jethva`,
+          description,
+          path: p.route,
+          type: 'article',
+          jsonLd: [articleSchema({ title: p.title, description, path: p.route, keywords: [...p.pattern, ...p.topic] })],
+        });
       }
     });
   }
@@ -63,4 +68,16 @@ export class DsaProblem {
   topicRoute(name: string) {
     return `/blog/dsa/topics/${slugify(name)}`;
   }
+}
+
+/**
+ * Search-result description for a problem note, built from its metadata (the markdown excerpt starts
+ * with "Link https://leetcode..." headings, which reads badly in Google).
+ */
+function describeProblem(p: { title: string; difficulty: string; pattern: string[] }): string {
+  const level = p.difficulty ? ` (${p.difficulty})` : '';
+  const how = p.pattern.length
+    ? ` solved with ${p.pattern.map((x) => x.replace(/-/g, ' ').toLowerCase()).join(' and ')}`
+    : ' explained';
+  return `LeetCode ${p.title}${level}${how}: the idea, the code, time and space complexity, and a hand-drawn sketch. DSA notes by Krunal Jethva.`;
 }
