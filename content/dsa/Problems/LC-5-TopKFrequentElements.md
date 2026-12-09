@@ -1,3 +1,6 @@
+---
+title: Top K Frequent Elements
+---
 
 
 ## Link
@@ -42,6 +45,8 @@ class Solution:
 The `Counter` constructor takes `O(n)` time to count frequencies. When a value of `k` is provided, `Counter.most_common(k)` uses a top-k selection strategy rather than sorting every unique element, so selecting the top `k` elements costs `O(m log k)`.
 
 The space complexity is `O(m)` for the `Counter` object, which stores all unique elements and their frequencies. The top-k selection also uses auxiliary space proportional to `k`, but `O(m)` dominates overall.
+Tags: #pattern/Hash-Map-Lookup #topic/Arrays #topic/Heaps #difficulty/Medium #status/new
+
 ## Sketch
 ![[TopKFrequentElement.excalidraw.light.svg]]
 ![[TopKFrequentElement.excalidraw.dark.svg]]

@@ -32,6 +32,7 @@ const titleFromFilename = (name) =>
   name.replace(/^LC-\d+-/i, '')      // drop the "LC-4-" ordering prefix
     .replace(/[-_]+/g, ' ')
     .replace(/([a-z])([A-Z])/g, '$1 $2') // split CamelCase
+    .replace(/([A-Z])([A-Z][a-z])/g, '$1 $2') // ...and single-letter words: 'TopKFrequent' -> 'Top K Frequent'
     .replace(/\s+/g, ' ')
     .trim()
     .replace(/\b\w/g, (c) => c.toUpperCase());
