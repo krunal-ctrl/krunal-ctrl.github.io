@@ -42,10 +42,19 @@
     </div>
 
     <div class="hero-image-container">
-      <app-mascot class="hero-image" />
-      <aside class="hero-bubble">
-        Beep boop! I'm <strong>Bit</strong>, the satellite Krunal's
-        <a routerLink="/blog/ground">ground station</a> keeps trying to hear.
+      <app-mascot class="hero-image" [interactive]="true" (poked)="sayNext()" (launched)="sayLaunch()" (landed)="sayLanded()" />
+      <aside class="hero-bubble" aria-live="polite">
+        @for (msg of [bitLine()]; track msg) {
+          <span class="bubble-text">
+            @if (msg) {
+              {{ msg }}
+            } @else {
+              Beep boop! I'm <strong>Bit</strong>, the satellite Krunal's
+              <a routerLink="/blog/ground">ground station</a> keeps trying to hear.
+            }
+          </span>
+        }
+        @if (!bitLine()) { <span class="bubble-hint">(psst, click me)</span> }
       </aside>
     </div>
   </div>

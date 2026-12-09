@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { Meta } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
@@ -14,6 +14,7 @@ import { EXPERIENCE } from '../../data/experience.data';
 import { FEATURED_PROJECTS, PROJECTS } from '../../data/projects.data';
 import { BLOG_COLLECTIONS } from '../../data/blog.data';
 import { SITE_LINKS } from '../../data/links.data';
+import { BIT_LAUNCH_LINE, BIT_LINES, BIT_RETURN_LINE } from '../../data/bit.data';
 
 @Component({
   selector: 'app-home',
@@ -37,6 +38,9 @@ export class Home {
   readonly postCount =
     this.content.problems.length + this.content.groundPosts.length + this.content.journalPosts.length;
   readonly links = SITE_LINKS;
+
+  /** What Bit is saying; null = the default intro (with the ground-station link). */
+  readonly bitLine = signal<string | null>(null);
 
   constructor() {
     this.meta.updateTag({
@@ -62,5 +66,22 @@ export class Home {
     if (label === 'Ground Station') return 'satellite';
     if (label === 'DSA') return 'code';
     return 'notebook';
+  }
+
+  /** Bit was clicked: say a random line, never the same one twice in a row. */
+  sayNext(): void {
+    const current = this.bitLine();
+    const pool = BIT_LINES.filter((l) => l !== current);
+    this.bitLine.set(pool[Math.floor(Math.random() * pool.length)]);
+  }
+
+  /** Bit's five-click launch easter egg: lift-off... */
+  sayLaunch(): void {
+    this.bitLine.set(BIT_LAUNCH_LINE);
+  }
+
+  /** ...and back in place. */
+  sayLanded(): void {
+    this.bitLine.set(BIT_RETURN_LINE);
   }
 }

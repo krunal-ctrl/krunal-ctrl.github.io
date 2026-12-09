@@ -130,32 +130,41 @@
   width: 120px;
   transition: transform 0.5s var(--ease-spring);
 }
+/* Bit's speech bubble: hand-drawn outline (uneven radii) + handwriting, pops when the line changes */
 .hero-bubble {
+  --bubble-line: color-mix(in srgb, var(--ink-soft) 70%, transparent);
   position: relative;
   z-index: 1;
   display: block;
-  max-width: 250px;
-  padding: 0.6rem 0.9rem;
-  font-size: 0.9rem;
-  line-height: 1.5;
-  color: var(--ink-body);
+  max-width: 260px;
+  min-height: 3.2rem;
+  padding: 0.55rem 0.95rem 0.6rem;
+  font-family: var(--font-hand);
+  font-size: 1.28rem;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--ink);
   background: var(--surface);
-  border: 1px solid var(--border-card);
-  border-radius: var(--radius);
+  border: 2px solid var(--bubble-line);
+  border-radius: 255px 18px 225px 18px / 18px 225px 18px 255px;
   animation: pop 0.5s var(--ease-spring) 0.9s both;
 }
+.bubble-text { display: block; animation: pop 0.35s var(--ease-spring) both; }
+.bubble-hint { display: block; margin-top: 0.2rem; font-size: 1rem; color: var(--accent); opacity: 0.85; }
+.hero-bubble strong { font-weight: 700; }
+.hero-bubble a { color: var(--accent); font-weight: 700; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
 /* tail points left, at Bit */
 .hero-bubble::before {
   content: '';
   position: absolute;
-  top: 50%; left: -7px;
-  width: 12px; height: 12px;
+  top: 50%; left: -8px;
+  width: 13px; height: 13px;
   background: var(--surface);
-  border-bottom: 1px solid var(--border-card);
-  border-left: 1px solid var(--border-card);
+  border-bottom: 2px solid var(--bubble-line);
+  border-left: 2px solid var(--bubble-line);
+  border-radius: 0 0 0 3px;
   transform: translateY(-50%) rotate(45deg);
 }
-.hero-bubble a { font-family: var(--font-mono); font-weight: 600; }
 
 @container hero-index (min-width: 860px) {
   .hero-wrapper { flex-direction: row; gap: 3rem; }
@@ -164,9 +173,10 @@
   .hero-bubble { margin-top: 1.25rem; text-align: center; }
   /* tail points up, at Bit */
   .hero-bubble::before {
-    top: -7px; left: 50%;
+    top: -8px; left: 50%;
     border-bottom: 0;
-    border-top: 1px solid var(--border-card);
+    border-top: 2px solid var(--bubble-line);
+    border-radius: 3px 0 0 0;
     transform: translateX(-50%) rotate(45deg);
   }
 }
@@ -176,6 +186,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .hero-index h1, .hero-tagline, .heading.small, .hero-eras li, .hero-index .hero-description,
-  .hero-buttons, .hero-image-container, .hero-bubble, .wave, .to-work, .to-work-nudge { animation: none; }
+  .hero-buttons, .hero-image-container, .hero-bubble, .bubble-text, .wave, .to-work, .to-work-nudge { animation: none; }
   .journey .hero-eras li::before, .journey .hero-eras li::after { animation: none; }
 }
