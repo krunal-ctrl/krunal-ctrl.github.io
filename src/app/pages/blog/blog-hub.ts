@@ -5,7 +5,7 @@ import { RouterLink } from '@angular/router';
 import { Content, FeedItem } from '../../content/content';
 import { BLOG_COLLECTIONS } from '../../data/blog.data';
 import { Reveal } from '../../shared/directives/reveal';
-import { Icon } from '../../shared/components/icon/icon';
+import { Sketch } from '../../shared/components/sketch/sketch';
 
 interface YearGroup {
   year: string;
@@ -14,14 +14,20 @@ interface YearGroup {
 
 @Component({
   selector: 'app-blog-hub',
-  imports: [RouterLink, DatePipe, Reveal, Icon],
+  imports: [RouterLink, DatePipe, Reveal, Sketch],
   template: `
-    <header class="hero">
-      <h1><app-icon name="pen" [size]="32" class="hero-icon" /> Blog</h1>
-      <p class="hero-description">
-        Where I write things down: algorithms I'm learning, a satellite ground station I'm building,
-        and whatever else is worth a note.
-      </p>
+    <header class="hero doodle-hero">
+      <div>
+        <h1>Blog</h1>
+        <p class="hero-description">
+          Where I write things down: algorithms I'm learning, a satellite ground station I'm building,
+          and whatever else is worth a note.
+        </p>
+      </div>
+      <div class="hero-doodle" aria-hidden="true">
+        <app-sketch name="notebook" />
+        <span class="hand">notes to future me</span>
+      </div>
     </header>
 
     <section class="section-index">
@@ -34,6 +40,7 @@ interface YearGroup {
               <span class="chip"><span class="chip-highlight">{{ count(c.id) }}</span></span>
             </span>
             <p>{{ c.tagline }}</p>
+            <span class="hand card-note" aria-hidden="true">{{ c.note }}</span>
           </a>
         }
       </div>
@@ -74,7 +81,8 @@ interface YearGroup {
     }
   `,
   styles: `
-    .hero-icon { color: var(--accent); }
+    .card-note { align-self: flex-end; margin-top: 0.35rem; font-size: 1.2rem; transform: rotate(-3deg); transition: color var(--transition), transform 0.3s var(--ease-spring); }
+    a.card-highlight:hover .card-note { color: var(--accent); transform: rotate(-1deg) translateX(-3px); }
     .year { margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border); }
     .year:last-of-type { border-bottom: 0; }
     .year-title { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; }

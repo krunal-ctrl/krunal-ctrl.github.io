@@ -30,6 +30,12 @@
         <a [routerLink]="link.path" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: !!link.exact }">
           <app-icon [name]="link.icon" [size]="18" />
           {{ link.label }}
+          @if (link.path === '/projects' && isHome()) {
+            <span class="nav-note" aria-hidden="true">
+              <app-sketch name="arrow-back" class="nav-note-arrow" style="--draw-delay: 1.4s" />
+              <span class="hand">my work!</span>
+            </span>
+          }
         </a>
       }
     </nav>

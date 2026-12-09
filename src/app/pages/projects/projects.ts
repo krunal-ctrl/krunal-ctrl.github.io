@@ -1,13 +1,13 @@
 import { Component, inject } from '@angular/core';
 import { Meta } from '@angular/platform-browser';
 import { Reveal } from '../../shared/directives/reveal';
-import { Icon } from '../../shared/components/icon/icon';
+import { Sketch } from '../../shared/components/sketch/sketch';
 import { PROJECTS } from '../../data/projects.data';
 import { SITE_LINKS } from '../../data/links.data';
 
 @Component({
   selector: 'app-projects',
-  imports: [Reveal, Icon],
+  imports: [Reveal, Sketch],
   templateUrl: './projects.html',
   styleUrl: './projects.scss',
 })

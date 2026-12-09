@@ -14,12 +14,17 @@
     </nav>
     <div class="footer-bottom">
       <div class="footer-made-by">
-        Made with <app-icon name="heart" [size]="14" class="heart" /> by Krunal Jethva · © {{ currentYear }}
+        Made with <app-icon name="heart" [size]="14" class="heart" /> by
+        <app-signature class="signature reveal" appReveal style="--draw-delay: 0.6s" />
+        <span>· © {{ currentYear }}</span>
       </div>
       <button type="button" class="to-orbit" (click)="backToTop()">Back to orbit <span aria-hidden="true">↑</span></button>
     </div>
-    <div class="transmission">
-      <span class="signal" aria-hidden="true"></span>
+    <div class="transmission reveal" appReveal>
+      <span class="uplink" aria-hidden="true">
+        <app-sketch name="earth" class="earth" />
+        <app-sketch name="signal" class="waves" style="--draw-delay: 0.8s" />
+      </span>
       Transmitting from Pune, Earth · 18.52°N 73.86°E
     </div>
   </section>

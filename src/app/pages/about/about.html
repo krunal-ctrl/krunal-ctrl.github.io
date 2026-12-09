@@ -2,7 +2,7 @@
   <div class="hero-with-photo">
     <div>
       <div class="eyebrow">About</div>
-      <h1>Hi, I'm Krunal.</h1>
+      <h1>Hi, I'm <app-signature class="h1-sig" style="--draw-delay: 0.5s" />.</h1>
       <p class="hero-description">A software engineer in Pune, working with global teams on the systems people quietly depend on every day.</p>
     </div>
     <div class="avatar"><app-mascot /></div>
@@ -15,6 +15,7 @@
   <p class="reveal" appReveal>Over the last <span class="highlight">{{ careerStartIso | yearsSince }}+ years</span> I've architected enterprise solutions across the .NET and Angular ecosystems: restaurant POS platforms spanning multiple locations, real-time messaging for field operations, secure authentication systems, and a globally-used document-management product. I care a lot about the unglamorous things: shaving seconds off load times, killing redundant API calls, and choosing architecture that lets a team move quickly without tripping over itself.</p>
   <p class="reveal" appReveal>I also like making other engineers better. I've mentored <span class="highlight">7–10 junior developers</span>, championed code review and TDD, and organised company-wide hackathons with up to a hundred people in the room. The best software is a team sport.</p>
   <p class="reveal" appReveal>When I'm not deep in C# or TypeScript, I'm usually exploring cloud and distributed systems, or <a routerLink="/blog/ground">listening to satellites</a> with a ground station I built.</p>
+  <p class="sign-off reveal" appReveal>— <app-signature style="--draw-delay: 0.35s" /></p>
 </section>
 
 <!-- ============ Numbers ============ -->

@@ -2,10 +2,11 @@
 <header class="hero hero-index">
   <div class="hero-wrapper">
     <div class="hero-copy">
-      <h1>Hey, I'm Krunal! <span class="wave" aria-hidden="true">👋</span></h1>
+      <h1>Hey, I'm <app-signature class="h1-sig" style="--draw-delay: 0.7s" />! <span class="wave" aria-hidden="true">👋</span></h1>
       <p class="hero-tagline">Software engineer, .NET &amp; Angular builder, occasional satellite listener.</p>
 
       <div class="heading small"><div class="heading-row"><h2>A brief timeline</h2></div></div>
+      <div class="journey">
       <ul class="hero-eras">
         <li style="--i: 0">
           <span class="era-dates">2018–2022</span>
@@ -24,6 +25,7 @@
           <span>At <a class="ulink" [href]="current.companyUrl" target="_blank" rel="noopener">{{ current.company }}</a>, leading an Angular 7 → 19 migration. {{ careerStartIso | yearsSince }}+ years shipping, <a class="ulink" routerLink="/blog">{{ postCount }} posts</a> written, and <a class="ulink" routerLink="/projects">{{ projectCount }} projects</a> built.</span>
         </li>
       </ul>
+      </div>
       <p class="hero-description">
         <a class="ulink" routerLink="/about">Also</a>: ground-station tinkerer
         (<a class="ulink" routerLink="/blog/ground">KS14NM</a>), LeetCode note-taker, hackathon organiser, coffee enthusiast.
@@ -31,6 +33,11 @@
       <div class="hero-buttons">
         <a class="btn" [href]="links.resume" target="_blank" rel="noopener">Résumé <span class="arrow">↗</span></a>
         <a class="btn secondary" [href]="'mailto:' + links.email">Say hello</a>
+        <a class="to-work" routerLink="/projects" aria-label="See my projects">
+          <span class="hand">my work, this way</span>
+          <app-sketch name="arrow" class="to-work-arrow" style="--draw-delay: 1.2s" />
+          <span class="to-work-nudge" aria-hidden="true">→</span>
+        </a>
       </div>
     </div>
 
@@ -43,6 +50,48 @@
     </div>
   </div>
 </header>
+
+<!-- ============ Projects ============ -->
+<section class="section-index" id="projects">
+  <div class="heading reveal" appReveal>
+    <div class="heading-row">
+      <h2>Projects</h2>
+      <a class="btn secondary small" routerLink="/projects">All projects</a>
+    </div>
+    <div class="description">A few things I've built, from multi-location POS platforms to real-time systems.</div>
+  </div>
+  <div class="cards">
+    @for (project of featuredProjects; track project.title; let i = $index) {
+      <article class="card hoverable reveal" [class.has-doodle]="!!project.doodle" [appReveal]="i">
+        @if (project.doodle) { <app-sketch class="card-doodle" [name]="project.doodle" /> }
+        <span class="card-meta">{{ project.tags.join(' · ') }}</span>
+        <h3 class="card-title">{{ project.title }}</h3>
+        <p>{{ project.description }}</p>
+      </article>
+    }
+  </div>
+</section>
+
+<!-- ============ Series ============ -->
+<section class="section-index">
+  <div class="heading reveal" appReveal>
+    <div class="heading-row">
+      <h2>Series</h2>
+    </div>
+    <div class="description">Some things I write about come in parts.</div>
+  </div>
+  <div class="cards">
+    @for (c of collections; track c.id; let i = $index) {
+      <a class="card card-highlight reveal" [appReveal]="i" [routerLink]="c.route">
+        <span class="card-top">
+          <span class="card-title">{{ c.title }}</span>
+          <span class="chip"><span class="chip-highlight">{{ count(c.id) }}</span></span>
+        </span>
+        <p>{{ c.tagline }}</p>
+      </a>
+    }
+  </div>
+</section>
 
 <!-- ============ Latest ============ -->
 @if (latest.length) {
@@ -69,44 +118,3 @@
     </div>
   </section>
 }
-
-<!-- ============ Series ============ -->
-<section class="section-index">
-  <div class="heading reveal" appReveal>
-    <div class="heading-row">
-      <h2>Series</h2>
-    </div>
-    <div class="description">Some things I write about come in parts.</div>
-  </div>
-  <div class="cards">
-    @for (c of collections; track c.id; let i = $index) {
-      <a class="card card-highlight reveal" [appReveal]="i" [routerLink]="c.route">
-        <span class="card-top">
-          <span class="card-title">{{ c.title }}</span>
-          <span class="chip"><span class="chip-highlight">{{ count(c.id) }}</span></span>
-        </span>
-        <p>{{ c.tagline }}</p>
-      </a>
-    }
-  </div>
-</section>
-
-<!-- ============ Projects ============ -->
-<section class="section-index">
-  <div class="heading reveal" appReveal>
-    <div class="heading-row">
-      <h2>Projects</h2>
-      <a class="btn secondary small" routerLink="/projects">All projects</a>
-    </div>
-    <div class="description">A few things I've built, from multi-location POS platforms to real-time systems.</div>
-  </div>
-  <div class="cards">
-    @for (project of featuredProjects; track project.title; let i = $index) {
-      <article class="card hoverable reveal" [appReveal]="i">
-        <span class="card-meta">{{ project.tags.join(' · ') }}</span>
-        <h3 class="card-title">{{ project.title }}</h3>
-        <p>{{ project.description }}</p>
-      </article>
-    }
-  </div>
-</section>

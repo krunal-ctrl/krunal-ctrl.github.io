@@ -1,10 +1,13 @@
 import { Component } from '@angular/core';
 import { Icon } from '../../shared/components/icon/icon';
+import { Sketch } from '../../shared/components/sketch/sketch';
+import { Signature } from '../../shared/components/signature/signature';
+import { Reveal } from '../../shared/directives/reveal';
 import { SITE_LINKS, SOCIAL_LINKS } from '../../data/links.data';
 
 @Component({
   selector: 'app-footer',
-  imports: [Icon],
+  imports: [Icon, Sketch, Reveal, Signature],
   templateUrl: './footer.html',
   styleUrl: './footer.scss',
 })

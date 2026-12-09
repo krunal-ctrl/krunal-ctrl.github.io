@@ -89,3 +89,20 @@
 .sidebar-sub-links a { font-size: 13px; color: var(--ink-soft); }
 .sidebar-sub-links a:hover, .sidebar-sub-links a.active { color: var(--ink); }
 .divider { width: 1px; height: 12px; background: var(--border-strong); }
+
+
+/* Home only: handwritten "my work!" pointing back at the Projects nav item */
+.nav-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+  margin-left: auto;
+  color: var(--accent);
+  pointer-events: none;
+  animation: note-in 0.5s var(--ease-out) 1.3s both;
+}
+.nav-note-arrow { width: 34px; transform: translateY(2px); }
+.nav-note .hand { font-size: 1.2rem; transform: rotate(-6deg); color: var(--accent); }
+.sidebar-nav a:hover .nav-note .hand { transform: rotate(-3deg) translateX(-2px); transition: transform 0.3s var(--ease-spring); }
+@keyframes note-in { from { opacity: 0; transform: translateX(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .nav-note { animation: none; } }

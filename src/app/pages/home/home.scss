@@ -27,17 +27,107 @@
   .hero-eras li { display: flex; align-items: baseline; gap: 0.75rem; }
   .era-dates { width: 90px; min-width: 90px; margin-right: 0; }
 }
-.hero-index .hero-description { animation: rise 0.6s var(--ease-out) 0.55s both; }
-.hero-buttons { display: flex; flex-wrap: wrap; gap: 0.75rem; animation: rise 0.6s var(--ease-out) 0.62s both; }
+/* journey: clean dashed connector + round stops threading the eras (education -> Tark -> Decos) */
+.journey .hero-eras li { position: relative; padding-left: 1.75rem; }
+.journey .hero-eras li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.42em;
+  width: 12px;
+  height: 12px;
+  box-sizing: border-box;
+  border: 2px solid var(--ink-soft);
+  border-radius: 50%;
+  background: var(--bg);
+  animation: stop-in 0.45s var(--ease-spring) calc(0.3s + var(--i, 0) * 0.22s) both;
+}
+.journey .hero-eras li:last-child::before {
+  border-color: var(--accent);
+  background: var(--accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+/* connector from this stop down to the next one, with a small gap at each end */
+.journey .hero-eras li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: calc(0.42em + 16px);
+  bottom: calc(-1rem - 0.42em + 4px);
+  border-left: 2px dashed color-mix(in srgb, var(--ink-soft) 55%, transparent);
+  transform-origin: top;
+  animation: grow-down 0.5s var(--ease-out) calc(0.45s + var(--i, 0) * 0.22s) both;
+}
+@keyframes stop-in { from { transform: scale(0); } to { transform: scale(1); } }
+@keyframes grow-down { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 
-/* mascot + speech bubble */
-.hero-image-container { position: relative; align-self: center; margin-top: 1.5rem; animation: pop 0.7s var(--ease-spring) 0.3s both; }
+/* "my work, this way": a link to /projects sitting in the button row.
+   Desktop/tablet: the curly arrow points down at the Projects section (first section after the hero).
+   Mobile: the arrow is hidden and the note becomes a dashed handwritten pill with a nudging →. */
+.to-work {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-left: 0.75rem;
+  color: var(--accent);
+  text-decoration: none;
+  animation: rise 0.6s var(--ease-out) 1s both;
+}
+.to-work:hover { color: var(--accent); }
+.to-work .hand { color: inherit; transform: rotate(-5deg); white-space: nowrap; transition: transform 0.3s var(--ease-spring); }
+.to-work:hover .hand { transform: rotate(-2deg) translateY(-1px); }
+.to-work-arrow {
+  position: absolute;
+  top: calc(100% - 4px);
+  left: 58%;
+  width: 72px;
+  color: var(--accent);
+  pointer-events: none;
+}
+.to-work-nudge { display: none; }
+
+@media (max-width: 600px) {
+  .to-work {
+    margin: 0.25rem 0 0;
+    padding: 0.3rem 0.85rem 0.35rem;
+    border: 1.5px dashed color-mix(in srgb, var(--accent) 60%, transparent);
+    border-radius: 999px;
+  }
+  .to-work .hand { transform: none; font-size: 1.3rem; }
+  .to-work-arrow { display: none; }
+  .to-work-nudge {
+    display: inline-block;
+    font-size: 1.1rem;
+    animation: nudge 1.8s ease-in-out 2s infinite;
+    transition: transform 0.2s var(--ease-out);
+  }
+  .to-work:active .to-work-nudge, .to-work:focus-visible .to-work-nudge { animation: none; transform: translateX(6px); }
+}
+@keyframes nudge { 0%, 70%, 100% { transform: translateX(0); } 80% { transform: translateX(4px); } 90% { transform: translateX(1px); } }
+
+.hero-index .hero-description { animation: rise 0.6s var(--ease-out) 0.55s both; }
+.hero-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; animation: rise 0.6s var(--ease-out) 0.62s both; }
+
+/* mascot + speech bubble.
+   Stacked layouts (narrow hero): Bit sits ABOVE the intro as a compact row (Bit + bubble side by side),
+   so the "my work, this way" arrow under the buttons leads into the work, not into Bit.
+   Wide hero (container >= 860px): Bit moves to the right of the intro, bubble below it. */
+.hero-image-container {
+  position: relative;
+  order: -1;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0 0 0.75rem;
+  animation: pop 0.7s var(--ease-spring) 0.3s both;
+}
 .hero-image {
   position: relative;
   z-index: 1;
   display: block;
-  width: 190px;
-  margin: 0 auto;
+  flex: none;
+  width: 120px;
   transition: transform 0.5s var(--ease-spring);
 }
 .hero-bubble {
@@ -45,34 +135,40 @@
   z-index: 1;
   display: block;
   max-width: 250px;
-  margin-top: 1rem;
   padding: 0.6rem 0.9rem;
   font-size: 0.9rem;
   line-height: 1.5;
-  text-align: center;
   color: var(--ink-body);
   background: var(--surface);
   border: 1px solid var(--border-card);
   border-radius: var(--radius);
   animation: pop 0.5s var(--ease-spring) 0.9s both;
 }
+/* tail points left, at Bit */
 .hero-bubble::before {
   content: '';
   position: absolute;
-  top: -7px; left: 50%;
+  top: 50%; left: -7px;
   width: 12px; height: 12px;
   background: var(--surface);
-  border-top: 1px solid var(--border-card);
+  border-bottom: 1px solid var(--border-card);
   border-left: 1px solid var(--border-card);
-  transform: translateX(-50%) rotate(45deg);
+  transform: translateY(-50%) rotate(45deg);
 }
 .hero-bubble a { font-family: var(--font-mono); font-weight: 600; }
 
 @container hero-index (min-width: 860px) {
   .hero-wrapper { flex-direction: row; gap: 3rem; }
-  .hero-image-container { margin-top: 4rem; }
+  .hero-image-container { order: 0; flex-direction: column; gap: 0; align-self: center; margin: 4rem 0 0; }
   .hero-image { width: 250px; }
-  .hero-bubble { margin-top: 1.25rem; }
+  .hero-bubble { margin-top: 1.25rem; text-align: center; }
+  /* tail points up, at Bit */
+  .hero-bubble::before {
+    top: -7px; left: 50%;
+    border-bottom: 0;
+    border-top: 1px solid var(--border-card);
+    transform: translateX(-50%) rotate(45deg);
+  }
 }
 
 @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
@@ -80,5 +176,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .hero-index h1, .hero-tagline, .heading.small, .hero-eras li, .hero-index .hero-description,
-  .hero-buttons, .hero-image-container, .hero-bubble, .wave { animation: none; }
+  .hero-buttons, .hero-image-container, .hero-bubble, .wave, .to-work, .to-work-nudge { animation: none; }
+  .journey .hero-eras li::before, .journey .hero-eras li::after { animation: none; }
 }

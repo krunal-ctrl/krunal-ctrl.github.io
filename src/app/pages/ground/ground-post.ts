@@ -6,10 +6,11 @@ import { map } from 'rxjs';
 import { Content } from '../../content/content';
 import { ContentLinks } from '../../shared/directives/content-links';
 import { Reveal } from '../../shared/directives/reveal';
+import { Signature } from '../../shared/components/signature/signature';
 
 @Component({
   selector: 'app-ground-post',
-  imports: [RouterLink, ContentLinks, Reveal],
+  imports: [RouterLink, ContentLinks, Reveal, Signature],
   template: `
     @if (post(); as p) {
       <article class="wrap post">
@@ -25,6 +26,7 @@ import { Reveal } from '../../shared/directives/reveal';
           </div>
         </div>
         <div class="prose" appContentLinks [innerHTML]="p.html"></div>
+        <p class="sign-off reveal" appReveal>Thanks for reading <span aria-hidden="true">—</span> <app-signature style="--draw-delay: 0.3s" /></p>
       </article>
     } @else {
       <section class="wrap post"><p>Post not found. <a routerLink="/blog/ground">Back to ground station</a>.</p></section>

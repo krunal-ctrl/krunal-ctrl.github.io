@@ -5,6 +5,8 @@ import { RouterLink } from '@angular/router';
 import { Reveal } from '../../shared/directives/reveal';
 import { Icon, IconName } from '../../shared/components/icon/icon';
 import { Mascot } from '../../shared/components/mascot/mascot';
+import { Sketch } from '../../shared/components/sketch/sketch';
+import { Signature } from '../../shared/components/signature/signature';
 import { YearsSincePipe } from '../../shared/pipes/years-since-pipe';
 import { Content } from '../../content/content';
 import { CAREER_START_ISO } from '../../data/career';
@@ -15,7 +17,7 @@ import { SITE_LINKS } from '../../data/links.data';
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, DatePipe, Reveal, Icon, YearsSincePipe, Mascot],
+  imports: [RouterLink, DatePipe, Reveal, Icon, YearsSincePipe, Mascot, Sketch, Signature],
   templateUrl: './home.html',
   styleUrl: './home.scss',
 })

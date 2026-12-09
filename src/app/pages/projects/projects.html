@@ -1,11 +1,18 @@
-<header class="hero">
-  <h1><app-icon name="folder" [size]="34" class="hero-icon" /> Projects</h1>
-  <p class="hero-description">Distributed backends, real-time systems, and full-stack products, ordered by impact. Some is client work; some is for the joy of it.</p>
+<header class="hero doodle-hero">
+  <div>
+    <h1>Projects</h1>
+    <p class="hero-description">Distributed backends, real-time systems, and full-stack products, ordered by impact. Some is client work; some is for the joy of it.</p>
+  </div>
+  <div class="hero-doodle" aria-hidden="true">
+    <app-sketch name="laptop" />
+    <span class="hand">things I've shipped</span>
+  </div>
 </header>
 
 <div class="cards">
   @for (p of projects; track p.title; let i = $index) {
-    <article class="card hoverable reveal" [appReveal]="i">
+    <article class="card hoverable reveal" [class.has-doodle]="!!p.doodle" [appReveal]="i">
+      @if (p.doodle) { <app-sketch class="card-doodle" [name]="p.doodle" /> }
       <span class="card-meta">{{ pad(i + 1) }}</span>
       <h3 class="card-title">{{ p.title }}</h3>
       <p>{{ p.description }}</p>

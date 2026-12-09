@@ -43,7 +43,7 @@
 .to-orbit:hover { color: var(--accent); }
 .to-orbit:hover span { transform: translateY(-3px); }
 
-/* tiny "still transmitting" line, mono + a pulsing signal dot */
+/* tiny "still transmitting" line in mono, led by the Earth doodle */
 .transmission {
   display: flex;
   align-items: center;
@@ -55,14 +55,12 @@
   color: var(--ink-soft);
   opacity: 0.75;
 }
-.signal { position: relative; width: 6px; height: 6px; border-radius: 50%; background: var(--theme-green); }
-.signal::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  border: 1px solid var(--theme-green);
-  animation: ping 2.4s ease-out infinite;
-}
-@keyframes ping { from { transform: scale(1); opacity: 0.8; } to { transform: scale(3.2); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .signal::after { animation: none; } }
+/* Earth sending a signal - hand-drawn, waves pulse after they draw in */
+.uplink { display: inline-flex; align-items: center; gap: 1px; color: var(--ink-soft); }
+.earth { width: 26px; }
+.waves { width: 18px; color: var(--theme-green); animation: pulse 2.4s ease-in-out 2s infinite; }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+/* handwritten signature (shared app-signature), sized for the footer line */
+.signature { font-size: 1.3rem; margin: 0 0.2rem; }
+@media (prefers-reduced-motion: reduce) { .waves { animation: none; } }
